@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .result {
+            margin-top: 20px;
+            background: #f1f1f1;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Weather Prediction</h2>
+
+    <form method="POST">
+        <label>Select Date:</label>
+        <input type="date" name="date" value="{{ selected_date }}" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if predictions %}
+    <div class="result">
+        <h3>Predicted Weather</h3>
+        {% for key, value in predictions.items() %}
+            <p><b>{{ key }}</b>: {{ value }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
