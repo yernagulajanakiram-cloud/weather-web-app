@@ -8,7 +8,7 @@ app = Flask(__name__)
 # ===============================
 # LOAD & TRAIN MODEL (ONCE)
 # ===============================
-data = pd.read_csv(r"C:/Users/yerna/Downloads/weather set/weather data.csv")
+data = pd.read_csv("weather data.csv")
 
 data['date'] = pd.to_datetime(data['date'])
 data['month'] = data['date'].dt.month
@@ -57,4 +57,4 @@ def index():
                            selected_date=selected_date)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=10000)
